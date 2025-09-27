@@ -237,12 +237,6 @@ generate_initramfs() {
 	esac
 }
 
-array_contains() {
-    local -n arr="$1"
-    local val="$2"
-    printf '%s\0' "${arr[@]}" | grep -Fxqz "$val"
-}
-
 cleanup_rootfs() {
     for f in "${INITRAMFS_PKGS[@]}"; do
         if ! array_contains PACKAGE_LIST $f; then

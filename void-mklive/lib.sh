@@ -318,6 +318,12 @@ rk33xx_flash_uboot() {
     dd if="${dir}/u-boot.itb" of="${dev}" seek=16384 conv=notrunc,fsync >/dev/null 2>&1
 }
 
+array_contains() {
+    local -n arr="$1"
+    local val="$2"
+    printf '%s\0' "${arr[@]}" | grep -Fxqz "$val"
+}
+
 # These should all resolve even if they won't have the appropriate
 # repodata files for the selected architecture.
 : "${XBPS_REPOSITORY:=--repository=https://repo-default.voidlinux.org/current \
