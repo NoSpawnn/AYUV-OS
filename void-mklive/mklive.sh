@@ -204,7 +204,8 @@ change_shell() {
     [ $? -ne 0 ] && die "Failed to change the shell for root"
 }
 
-create-xdg-runtime-dir() {
+ayuvos_modifications() {
+    echo "Create xdg-runtime-dir.sh in /etc/profile.d"
     cat <<EOF > $ROOTFS/etc/profile.d/xdg-runtime-dir.sh
 if [ -z "\$XDG_RUNTIME_DIR"]; then
     export XDG_RUNTIME_DIR=/tmp/\$(id -u)-runtime
@@ -212,6 +213,7 @@ if [ -z "\$XDG_RUNTIME_DIR"]; then
     chmod 0700 \$XDG_RUNTIME_DIR
 fi
 EOF
+    [ $? -ne 0 ] && die "Failed to create xdg-runtime-dir.sh in /etc/profile.d"
 }
 
 copy_include_directories() {
@@ -697,8 +699,8 @@ if [ "${#INCLUDE_DIRS[@]}" -gt 0 ];then
     copy_include_directories
 fi
 
-print_step "Create xdg-runtime-dir.sh"
-create-xdg-runtime-dir
+print_step "Do AYUVOS modifications"
+ayuvos_modifications
 
 print_step "Generating initramfs image ($INITRAMFS_COMPRESSION)..."
 generate_initramfs
